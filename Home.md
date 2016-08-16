@@ -2,13 +2,13 @@ Hydra 异步的事件服务
 
 
 #发送事件:
-`php
+```php
 Hydra::trigger("echo","pylon") ;
-`
+```
 
 # 订阅消费
 
-`php
+```php
   require_once("hydra.php") ;
   class ConsumeDemo implements HydraConsume
   {
@@ -28,10 +28,10 @@ Hydra::trigger("echo","pylon") ;
           return false ;
       }
   }
-`
+```
 
 
-`
+```php
   $consumer = new HydraSvc();
   $consumer->subscribe("echo","demo",new ConsumeDemo);
   $consumer->serving(new EmptyLogger() );
@@ -39,4 +39,4 @@ Hydra::trigger("echo","pylon") ;
   //可选
   $consumer->unsubscribe("echo","demo");
 
-`
+```
